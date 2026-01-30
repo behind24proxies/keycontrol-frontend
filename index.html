@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- hey what's up -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyControl | Open Source API Key Management</title>
+    <link rel="icon" type="image/png" href="assets/iconme.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #FA5237; /* 250, 82, 55 */
+            --bg: #ffffff;
+            --text: #000000;
+            --text-muted: #666666;
+            --border: #eeeeee;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo {
+            height: 40px; /* Smaller logo */
+            margin-bottom: 1.5rem;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+
+        .hero-text {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--text);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+            transform: translateY(-1px);
+        }
+
+        .highlight {
+            color: var(--primary);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            text-align: left;
+            margin: 4rem 0;
+            padding: 2.5rem;
+            background: #fafafa;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            color: var(--primary);
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .feature-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Comparison Section */
+        .comparison {
+            margin: 6rem 0;
+            text-align: left;
+        }
+
+        .comparison h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .comp-card {
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .comp-card.others {
+            background: #f9f9f9;
+        }
+
+        .comp-card.us {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(250, 82, 55, 0.05);
+        }
+
+        .comp-card h4 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .comp-card ul {
+            list-style: none;
+            font-size: 0.95rem;
+        }
+
+        .comp-card li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .comp-card.others li::before { content: "✕"; color: #ff4d4d; font-weight: bold; }
+        .comp-card.us li::before { content: "✓"; color: #22c55e; font-weight: bold; }
+
+        /* Favicon Gallery */
+        .favicon-section {
+            margin: 6rem 0 0.5rem 0;
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .favicon-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .favicon-section p {
+            color: var(--text-muted);
+            margin-bottom: 6rem;
+        }
+
+        .favicon-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .favicon-item {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            background: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0.6;
+            filter: grayscale(1);
+        }
+
+        .favicon-item:hover {
+            opacity: 1;
+            filter: grayscale(0);
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .favicon-item img {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .favicon-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Tooltip Styles */
+        .tooltip {
+            position: absolute;
+            bottom: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-4px) scale(0.8);
+            background: #fff;
+            color: #000;
+            padding: 0;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            white-space: normal;
+            visibility: hidden;
+            pointer-events: none;
+            transition: visibility 0s linear 0.05s, transform 0.05s ease-out;
+            z-index: 1000;
+            min-width: 280px;
+            max-width: 320px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .favicon-item:hover .tooltip {
+            visibility: visible;
+            transform: translateX(-50%) translateY(-4px) scale(1);
+            pointer-events: auto;
+            transition: visibility 0s linear 0s, transform 0.05s ease-out;
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #fff;
+        }
+
+        .tooltip-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .tooltip-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .tooltip-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tooltip-status.critical {
+            background: rgba(255, 77, 77, 0.15);
+            color: #dc2626;
+        }
+
+        .tooltip-status.warning {
+            background: rgba(255, 193, 7, 0.15);
+            color: #d97706;
+        }
+
+        .tooltip-status.good {
+            background: rgba(34, 197, 94, 0.15);
+            color: #16a34a;
+        }
+
+        .tooltip-body {
+            padding: 1rem 1.25rem;
+        }
+
+        .tooltip-risk {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .tooltip-risk strong {
+            display: none;
+        }
+
+        .announcement {
+            padding: 2rem 0;
+            margin: -2.5rem 0 2rem 0;
+            background: #fff;
+        }
+
+        .launch-date {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bookmark-tip {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .email-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .email-link:hover {
+            border-bottom-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.5rem; }
+            .container { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="assets/logo.png" alt="KeyControl Logo" class="logo">
+            <div class="badge">Open Source API Gateway</div>
+            <h1>Control your keys, <br><span class="highlight">secure your apps.</span></h1>
+            <p class="hero-text">
+                KeyControl allows you to take any private API key and generate restricted virtual keys. 
+                Limit permissions, set quotas, and manage everything through a simple Docker container.
+            </p>
+            
+            <div class="cta-group">
+                <a href="https://github.com/behind24proxies/keycontrol" class="btn btn-primary" target="_blank">
+                    View on GitHub
+                </a>
+                <p class="bookmark-tip">Press <strong>Ctrl+D</strong> to bookmark this page for updates</p>
+            </div>
+        </header>
+
+        <section class="features">
+            <div class="feature-item">
+                <!-- there's no way you are reading this -->
+                <i data-lucide="shield-check" class="feature-icon"></i>
+                <div class="feature-content">
+                    <h3>Virtual Key Generation</h3>
+                    <p>Don't expose your master keys. Create virtual keys with specific scopes for your microservices or frontend apps.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i data-lucide="container" class="feature-icon"></i>
+                <div class="feature-content">
+                    <h3>Docker First</h3>
+                    <p>Self-host your own API gateway in seconds. Your keys never leave your infrastructure.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i data-lucide="lock" class="feature-icon"></i>
+                <div class="feature-content">
+                    <h3>Permission Scoping</h3>
+                    <p>Granular control over what each virtual key can access. Limit keys to specific HTTP methods (GET, POST, etc.) or specific endpoints, ensuring the principle of least privilege.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i data-lucide="clock" class="feature-icon"></i>
+                <div class="feature-content">
+                    <h3>Key Expiry</h3>
+                    <p>Set automatic key expiry by date or by call limit. Keys automatically revoke when they reach their expiration date or usage limit, ensuring temporary access stays temporary.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i data-lucide="refresh-cw" class="feature-icon"></i>
+                <div class="feature-content">
+                    <h3>Key Rotation</h3>
+                    <p>Rotate keys directly via API without downtime. Seamlessly replace old keys with new ones, maintaining security without disrupting your services.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i data-lucide="zap" class="feature-icon"></i>
+                <div class="feature-content">
+                    <h3>Fast Integration</h3>
+                    <p>Keep your current payload and headers. Just replace the URL with the gateway URL and the API key with the virtual key. The gateway takes care of the rest.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison">
+            <h2>Why KeyControl?</h2>
+            <div class="comparison-grid">
+                <div class="comp-card others">
+                    <h4>Others</h4>
+                    <p style="font-size: 0.8rem; color: #999; margin-bottom: 1rem;">1Password, Vault, AWS Secrets, Bitwarden</p>
+                    <ul>
+                        <li>Hard to setup</li>
+                        <li>Deep learning curve</li>
+                        <li>Not optimized for APIs</li>
+                        <li>No request logging</li>
+                    </ul>
+                </div>
+                <div class="comp-card us">
+                    <h4>KeyControl</h4>
+                    <p style="font-size: 0.8rem; color: var(--primary); margin-bottom: 1rem;">The API-First Alternative</p>
+                    <ul>
+                        <li>Zero learning curve</li>
+                        <li>Built specifically for APIs</li>
+                        <li>Real-time request logs</li>
+                        <li>Instant Docker deployment</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="favicon-section">
+            <h2>The "Master Key" Problem</h2>
+            <p>These platforms provide powerful master keys but often lack granular permission scoping. KeyControl fixes this.</p>
+            <div class="favicon-grid">
+                <div class="favicon-item" data-platform="Bunny.net" data-status="critical" data-description="CDN and file storage" data-risk="Same password allows DELETE of all files; purge entire storage zone">
+                    <img src="https://favicon.im/bunny.net" alt="bunny.net">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Bunny.net</span>
+                            <span class="tooltip-status critical">❌ Critical</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Same password allows DELETE of all files; purge entire storage zone
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Claude (Anthropic)" data-status="good" data-description="Generative AI API" data-risk="API key scoped to Messages endpoint; cannot read chat history or modify billing">
+                    <img src="https://favicon.im/anthropic.com" alt="claude">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Claude</span>
+                            <span class="tooltip-status good">✅ Well-Scoped</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Keys limited to API calls only, cannot access console data
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Mailchimp" data-status="critical" data-description="Email marketing platform" data-risk="Token inherits user role; can create admin accounts, delete all lists, access customer data">
+                    <img src="https://favicon.im/mailchimp.com" alt="mailchimp">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Mailchimp</span>
+                            <span class="tooltip-status critical">❌ Critical</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Token inherits user role; can create admin accounts, delete all lists, access customer data
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Twilio" data-status="critical" data-description="SMS and telephony services" data-risk="Same Auth Token can access all customer phone numbers in logs, trigger calls, modify rates">
+                    <img src="https://favicon.im/twilio.com" alt="twilio">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Twilio</span>
+                            <span class="tooltip-status critical">❌ Critical</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Same Auth Token can access all customer phone numbers in logs, trigger calls, modify rates
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Pusher" data-status="warning" data-description="Real-time messaging platform" data-risk="App Secret can view all private channel data, trigger fake events impersonating users">
+                    <img src="https://favicon.im/pusher.com" alt="pusher">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Pusher</span>
+                            <span class="tooltip-status warning">⚠️ Partial</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                App Secret can view all private channel data, trigger fake events impersonating users
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="DigitalOcean" data-status="good" data-description="Cloud infrastructure" data-risk="Previously: destroy all droplets, access firewalls. Now: Custom Scopes available">
+                    <img src="https://favicon.im/digitalocean.com" alt="digitalocean">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">DigitalOcean</span>
+                            <span class="tooltip-status good">✅ Improved</span>
+                        </div>
+                        <!-- whoever finds the 3 easter eggs gets a [special] gift -->
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Custom Scopes now allow granular CRUD per resource type
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="SendGrid" data-status="warning" data-description="Email delivery platform" data-risk="API key sends from any verified domain on account; access to all unsubscribe lists">
+                    <img src="https://favicon.im/sendgrid.com" alt="sendgrid">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">SendGrid</span>
+                            <span class="tooltip-status warning">⚠️ Partial</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                API key sends from any verified domain on account; access to all unsubscribe lists
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Intercom" data-status="warning" data-description="Customer support platform" data-risk="Access Token inherits full user workspace permissions; can read all conversations, modify pricing">
+                    <img src="https://favicon.im/intercom.com" alt="intercom">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Intercom</span>
+                            <span class="tooltip-status warning">⚠️ Partial</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Access Token inherits full user workspace permissions; can read all conversations, modify pricing
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Shopify" data-status="critical" data-description="E-commerce platform" data-risk="Admin token reads all customer orders, access payment methods, modify product prices">
+                    <img src="https://favicon.im/shopify.com" alt="shopify">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Shopify</span>
+                            <span class="tooltip-status critical">❌ Critical</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Admin token reads all customer orders, access payment methods, modify product prices
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Vercel" data-status="warning" data-description="Serverless hosting" data-risk="Team token can redeploy all projects, access all environment variables, modify domains">
+                    <img src="https://favicon.im/vercel.com" alt="vercel">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Vercel</span>
+                            <span class="tooltip-status warning">⚠️ Partial</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Team token can redeploy all projects, access all environment variables, modify domains
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Netlify" data-status="warning" data-description="Jamstack hosting" data-risk="Token allows deleting all sites, accessing all deployment logs with exposed environment variables">
+                    <img src="https://favicon.im/netlify.com" alt="netlify">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Netlify</span>
+                            <span class="tooltip-status warning">⚠️ Partial</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Token allows deleting all sites, accessing all deployment logs with exposed environment variables
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Loom" data-status="critical" data-description="Video sharing platform" data-risk="API key grants access to all workspace videos, can delete recording libraries">
+                    <img src="https://favicon.im/loom.com" alt="loom">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Loom</span>
+                            <span class="tooltip-status critical">❌ Critical</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                API key grants access to all workspace videos, can delete recording libraries
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Monday.com" data-status="critical" data-description="Work OS and project management" data-risk="Token grants account-wide access to all boards, items, can delete data, modify permissions">
+                    <img src="https://favicon.im/monday.com" alt="monday">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Monday.com</span>
+                            <span class="tooltip-status critical">❌ Critical</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Token grants account-wide access to all boards, items, can delete data, modify permissions
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Jira" data-status="warning" data-description="Issue tracking platform" data-risk="Legacy token provides full project admin, can delete issues, modify permissions, export backlog">
+                    <img src="https://favicon.im/atlassian.com" alt="jira">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Jira</span>
+                            <!-- I'll make it easy for you, this is the first 3gg -->
+                            <span class="tooltip-status warning">⚠️ Partial</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Legacy token provides full project admin, can delete issues, modify permissions, export backlog
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Supabase" data-status="critical" data-description="Firebase alternative" data-risk="Service key bypasses Row Level Security (RLS) entirely; reads all rows from all tables">
+                    <img src="https://favicon.im/supabase.com" alt="supabase">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Supabase</span>
+                            <span class="tooltip-status critical">❌ Critical</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Service key bypasses Row Level Security (RLS) entirely; reads all rows from all tables
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Calendly" data-status="critical" data-description="Scheduling and booking" data-risk="API key grants access to all calendars, can delete events, modify availability, view attendee details">
+                    <img src="https://favicon.im/calendly.com" alt="calendly">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Calendly</span>
+                            <span class="tooltip-status critical">❌ Critical</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                API key grants access to all calendars, can delete events, modify availability, view attendee details
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favicon-item" data-platform="Bitly" data-status="critical" data-description="URL shortener" data-risk="Generic access token grants access to all links in account, can delete/modify URLs, access analytics">
+                    <img src="https://favicon.im/bitly.com" alt="bitly">
+                    <div class="tooltip">
+                        <div class="tooltip-header">
+                            <span class="tooltip-title">Bitly</span>
+                            <span class="tooltip-status critical">❌ Critical</span>
+                        </div>
+                        <div class="tooltip-body">
+                            <div class="tooltip-risk">
+                                Generic access token grants access to all links in account, can delete/modify URLs, access analytics
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 2.5rem; color: var(--text-muted); font-size: 0.95rem;">
+                ...including (probably all) the APIs you developed for internal use.
+            </p>
+        </section>
+
+        <div class="announcement">
+            <p class="launch-date">Planned Launch: Second week of February</p>
+            <p class="hero-text" style="font-size: 1rem;">
+                We're currently building the core engine. Follow our progress on GitHub or bookmark this site to stay in the loop!
+            </p>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ by the KeyControl Team in The UK 
+                <img src="https://flagcdn.com/160x120/gb.png" alt="UK Flag" style="display: inline-block; vertical-align: middle; margin-left: 0.25rem; height: 14px; width: auto;">
+            </p>
+            <p style="margin-top: 1rem;">
+                Business & Support: <a href="mailto:keycontrolteam@proton.me" class="email-link">keycontrolteam@proton.me</a>
+            </p>
+        </footer>
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
